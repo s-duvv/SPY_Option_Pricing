@@ -32,8 +32,6 @@ print(f"The (annualized) volatility over a 1 month lookback window is: {spy_1_vo
 print(f"The (annualized) volatility over a 3 month lookback window is: {spy_3_vol}")
 print(f"The (annualized) volatility over a 6 month lookback window is: {spy_6_vol}")
 print(f"The (annualized) volatility over a 12 month lookback window is: {spy_12_vol}")
-    
-
 
 # Historical distribution
 today = date.today()
@@ -49,11 +47,28 @@ count, bins, _ = plt.hist(log_returns_hist, bins=100, density=True, alpha=0.6, c
 mu = log_returns_hist.mean() #get Gaussian params
 sigma = log_returns_hist.std()
 x = np.linspace(mu - 4*sigma, mu + 4*sigma, 100) #Guassian dist
-plt.plot(x, norm.pdf(x, mu, sigma), color='blue', linewidth=2, label=f'Normal dist ($\mu$={mu:.4f}, $\sigma$={sigma:.4f})')
+plt.plot(x, norm.pdf(x, mu, sigma), color='blue', linewidth=2, label=f'Normal dist (mu={mu:.4f}, sigma={sigma:.4f})')
 
 plt.title('SPY Historical')
 plt.xlabel('Daily Log Return')
 plt.ylabel('Density')
 plt.legend()
 plt.grid(True)
-plt.show()
+plt.savefig("SPY Historical returns plot")
+
+#Risk Free rate estimate 
+irx, _, _ = returns("^IRX", 1)
+
+r = irx.mean() 
+
+print(f"the estimated risk free rate is: {r}")
+
+#S0
+ticker = yf.Ticker("SPY")
+today_data = ticker.history(period = "1d")
+
+S0 = today_data["Close"].iloc[-1]
+print(f"S0 is {S0}")
+
+
+
